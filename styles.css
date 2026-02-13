@@ -1,0 +1,344 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #5a0f2d 0%, #2b0015 60%, #14000a 100%);
+    font-family: 'Playfair Display', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#hearts-container, #particles-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#lock-container {
+    text-align: center;
+    color: white;
+    perspective: 3000px;
+}
+
+#lock {
+    position: relative;
+    display: inline-block;
+    transform-style: preserve-3d;
+}
+
+/* Arco plateado realista */
+.shackle {
+    width: 150px;
+    height: 155px;
+    margin: 0 auto;
+    border: 8px solid #c0c0c0;
+    border-bottom: none;
+    border-radius: 90px 90px 0 0;
+    background: none;
+    box-shadow:
+        inset 0 0 15px rgba(255,255,255,0.5),
+        0 8px 20px rgba(0,0,0,0.6);
+
+    transform-origin: right bottom;
+       transition: transform 1s ease-in-out;
+}
+
+/* 🔓 Solo el arco se abre */
+.shackle.open{
+    transform: translateY(-80px);  /* 🔥 sube hacia arriba */
+}
+
+
+
+/* Cuerpo dorado 3D realista */
+.lock-body {
+    width: 320px;
+    height: 300px;
+    border-radius: 25px;
+    margin: 10px auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #f9d342, #d4af37, #b8860b);
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.8),
+        inset -6px -6px 20px rgba(255,255,255,0.4),
+        inset 4px 4px 15px rgba(0,0,0,0.3);
+
+    transition: transform 1.2s cubic-bezier(.68,-0.6,.32,1.6);
+    
+    /* Punto de soporte del lado izquierdo */
+    transform-origin: top left;
+}
+
+/* Estado abierto */
+.lock-body.open {
+    transform: rotate(25deg) translateY(40px);
+}
+
+
+/* Centrado de dígitos */
+.digits-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.digits{
+    display:flex;
+    justify-content:center;   /* 🔥 centra horizontal */
+    align-items:center;
+    gap:30px;
+    width:100%;               /* 🔥 ocupa todo el ancho */
+}
+
+
+.digit-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.digit {
+    width: 50px;
+    height: 60px;
+    background: linear-gradient(145deg, #b8860b, #ffd700);
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+    transition: background 0.3s, box-shadow 0.3s;
+    box-shadow: inset 0 0 6px rgba(255,255,255,0.5), 0 3px 6px rgba(0,0,0,0.3);
+}
+
+/* Flechas solo símbolos y centradas */
+.arrow {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: white;
+    cursor: pointer;
+    line-height: 1;
+    margin: 2px 0;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    width:60px;              /* 🔥 mismo ancho que .digit */
+    height:30px;
+    display:flex;
+    justify-content:center;  /* centra horizontal real */
+    align-items:center;
+    background:none;
+    border:none;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.arrow:active {
+    transform: scale(1.2);
+}
+
+/* Mensajes elegantes */
+#lock-message {
+    margin-top: 25px;
+    font-size: 32px;
+    font-family: 'Great Vibes', cursive;
+    color: #ffe5ec;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+}
+
+/* Corazones flotando */
+.heart-float {
+    position: absolute;
+    bottom: -80px;
+    animation: floatUp linear forwards;
+    filter: drop-shadow(0 0 14px rgba(255,255,255,0.9));
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    95% { opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Partículas */
+.particle {
+    position: absolute;
+    bottom: -20px;
+    border-radius: 50%;
+    background: white;
+    animation: floatUp linear forwards;
+    box-shadow: 0 0 16px 6px rgba(255,255,255,1);
+}
+
+
+/* ===== PAGINA SORPRESA ===== */
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+
+#valentine-container{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    gap:40px;
+}
+
+/* Cada línea */
+.line{
+    display:flex;
+    gap:30px;
+    justify-content:center;
+}
+
+/* Corazones más pequeños */
+.heart-letter{
+    width:45px;
+    height:40px;
+    position:relative;
+}
+
+/* Parte inferior */
+.heart-letter{
+    background:inherit;
+    transform:rotate(-45deg);
+    border-radius:8px;
+}
+
+/* Lóbulos superiores */
+.heart-letter::before,
+.heart-letter::after{
+    content:"";
+    position:absolute;
+    width:45px;
+    height:40px;
+    border-radius:50%;
+    background:inherit;
+}
+
+/* Lóbulo izquierdo */
+.heart-letter::before{
+    top:-20px;
+    left:0;
+}
+
+/* Lóbulo derecho */
+.heart-letter::after{
+    left:20px;
+    top:0;
+}
+
+/* Letra */
+.heart-letter span{
+    transform:translate(-50%,-50%);
+    position:absolute;
+    top:50%;
+    left:50%;
+    color:white;
+    font-size:30px;
+    font-family:'Great Vibes',cursive; /* 🔥 misma fuente que index */
+    z-index:3;
+}
+
+
+
+/* ===== BOTONES SORPRESA ===== */
+
+#buttons-container{
+    position:absolute;      /* 🔥 lo fija abajo */
+    bottom:60px;            /* distancia desde abajo */
+    left:50%;
+    transform:translateX(-50%); /* centra horizontal */
+
+    display:flex;
+    gap:40px;               /* separación entre botones */
+    justify-content:center;
+    align-items:center;
+}
+
+
+#buttons-container button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    color:#c9184a;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#buttons-container button:hover{
+    transform:scale(1.1);
+}
+
+
+
+/* ===== PÁGINA ACEPTASTE ===== */
+
+/* Corazón central grande, latiente y brillante */
+.heart {
+    width: 200px;
+    height: 180px;
+    position: relative;
+    background-color: #f20044;
+    transform: rotate(-45deg);
+    border-radius: 15px;
+    margin: 50px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 50px #f20044, 0 0 100px #ff4d6d;
+    animation: heartbeat 1s infinite ease-in-out;
+}
+
+/* Lóbulos superiores */
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 180px;
+    border-radius: 50%;
+    background-color: #f20044;
+}
+
+/* Lóbulo izquierdo */
+.heart::before {
+    top: -90px;  /* mitad de la altura */
+    left: 0;
+}
+
+/* Lóbulo derecho */
+.heart::after {
+    top: 0;
+    left: 90px; /* mitad de la anchura */
+}
+
+/* Texto dentro del corazón */
+.heart p {
+    transform: rotate(45deg); /* gira el texto para que quede derecho */
+    position: absolute;
+    z-index: 2;
+    width: 71%;
+    top: -20%;
+    font-family: 'Great Vibes', cursive;
+    font-size: 17px;
+    color: white;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Animación de latido */
+@keyframes heartbeat {
+    0%, 100% { transform: rotate(-45deg) scale(1); box-shadow: 0 0 50px #f20044, 0 0 100px #ff4d6d; }
+    50% { transform: rotate(-45deg) scale(1.15); box-shadow: 0 0 70px #f20044, 0 0 140px #ff4d6d; }
+}

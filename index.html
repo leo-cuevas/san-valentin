@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Corazones y partículas -->
+<div id="hearts-container"></div>
+<div id="particles-container"></div>
+
+<!-- Candado metálico 3D -->
+<div id="lock-container">
+    <div id="lock">
+        <!-- Arco plateado -->
+        <div class="shackle"></div>
+
+        <!-- Cuerpo dorado -->
+        <div class="lock-body">
+            <div class="digits-container">
+                <div class="digits">
+                    <div class="digit-container" data-index="0">
+                        <button class="arrow up">▲</button>
+                        <div class="digit">0</div>
+                        <button class="arrow down">▼</button>
+                    </div>
+                    <div class="digit-container" data-index="1">
+                        <button class="arrow up">▲</button>
+                        <div class="digit">0</div>
+                        <button class="arrow down">▼</button>
+                    </div>
+                    <div class="digit-container" data-index="2">
+                        <button class="arrow up">▲</button>
+                        <div class="digit">0</div>
+                        <button class="arrow down">▼</button>
+                    </div>
+                    <div class="digit-container" data-index="3">
+                        <button class="arrow up">▲</button>
+                        <div class="digit">0</div>
+                        <button class="arrow down">▼</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="lock-message">Digita nuestra combinación 💌</div>
+</div>
+
+<!-- Sonidos -->
+<audio id="click-sound" src="click.mp3"></audio>
+<audio id="unlock-sound" src="unlock.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
